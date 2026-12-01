@@ -30,7 +30,7 @@ export function isPromoEligible(tour: TourLike): boolean {
 
 export function isPromotionLive(promo: Promotion, now: Date = new Date()): boolean {
   const t = now.getTime();
-  return t >= Date.parse(promo.startsAt) && t < Date.parse(promo.endsAt);
+  return promo.enabled && t >= Date.parse(promo.startsAt) && t < Date.parse(promo.endsAt);
 }
 
 /** La promo vigente ahora mismo, o null. Si se solaparan, gana la que acaba antes. */

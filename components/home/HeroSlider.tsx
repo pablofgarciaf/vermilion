@@ -10,6 +10,7 @@ import { HeroThumbnails } from './hero/HeroThumbnails';
 import { HeroPagination } from './hero/HeroPagination';
 import { useHeroSliderAnimation } from './hero/useHeroSliderAnimation';
 import { DESTINATIONS } from '@/data/destinationsData';
+import { trackEngagement } from '@/lib/analytics/trackLead';
 
 export function HeroSlider() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -80,10 +81,17 @@ export function HeroSlider() {
   useEffect(() => {
     const onChange = (e: Event) => {
       const idx = (e as CustomEvent<{ index: number }>).detail?.index;
-      if (typeof idx === 'number') setActiveSlide(idx);
+      if (typeof idx === 'number') {
+        setActiveSlide(idx);
+        trackEngagement('hero_slide_change', 'home_hero', String(idx + 1));
+      }
     };
     window.addEventListener('hero-slide-change', onChange);
     return () => window.removeEventListener('hero-slide-change', onChange);
+  }, []);
+
+  useEffect(() => {
+    trackEngagement('hero_impression', 'home_hero', 'slide_1');
   }, []);
 
   const activeDestination = DESTINATIONS.find((d) => d.heroIndex === activeSlide);

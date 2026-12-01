@@ -33,8 +33,8 @@ export const HERO_SLIDES_DATA: SlideData[] = [
       ja: 'アンデスの抱擁を感じてください。ラテンアメリカで最も保存状態の良い歴史地区を守る山々に抱かれたキト。石畳の街を歩き、ラ・コンパニーア教会の黄金のバロック祭壇に息をのむ、世界初のユネスコ世界遺産都市。',
       zh: '感受安第斯山脉的拥抱——守护着拉丁美洲保存最完好历史中心的群山。漫步鹅卵石街道，惊叹拉孔帕尼亚教堂金碧辉煌的巴洛克祭坛，这里是世界首个联合国教科文组织世界遗产之城。'
     },
-    image: '/images/tours/16-9/quito-iglesia-de-san-francisco-16-9.webp',
-    desktopImage: '/images/tours/16-9/quito-iglesia-de-san-francisco-16-9.webp',
+    image: '/images/tours/16-9/quito-iglesia-de-san-francisco-16-9.webp?v=quito-20261126',
+    desktopImage: '/images/tours/16-9/quito-iglesia-de-san-francisco-16-9.webp?v=quito-20261126',
     mobileImage: '/images/tours/9-16/quito-centro-historico.webp'
   },
   {

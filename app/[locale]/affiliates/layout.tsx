@@ -8,6 +8,7 @@ import { onAuthStateChanged, signOut, User } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { getAffiliateByEmail } from '@/lib/affiliates';
 import AffiliatesSidebar from '@/components/affiliates/AffiliatesSidebar';
+import { AffiliatesSectionHeader } from '@/components/affiliates/AffiliatesSectionHeader';
 
 /**
  * Layout privado y protegido para la zona de afiliados con RBAC estricto.
@@ -163,7 +164,8 @@ export default function AffiliatesLayout({ children }: { children: React.ReactNo
   return (
     <div className="min-h-screen bg-[#FDFBF7] dark:bg-[#0B1622] text-zinc-900 dark:text-zinc-100 flex flex-col lg:flex-row transition-colors duration-300">
       <AffiliatesSidebar />
-      <main className="flex-1 lg:pl-72 pt-16 lg:pt-0 min-h-screen">
+      <main className="min-h-screen flex-1 bg-[#fdfbf7] pt-16 dark:bg-[#0b1622] lg:pl-72 lg:pt-0">
+        <AffiliatesSectionHeader />
         {children}
       </main>
     </div>

@@ -94,6 +94,8 @@ export function NavbarWithReservations() {
   };
 
   const isSubNavRoute = Boolean((pathname?.includes('/tours/') && !pathname?.endsWith('/tours')) || pathname?.includes('/booking'));
+  // Sobre el hero transparente siempre debe leerse el logotipo claro.
+  const useLightLogo = !isScrolled && !mobileMenuOpen;
   const [isSubNavScrolled, setIsSubNavScrolled] = useState(false);
 
   useEffect(() => {
@@ -231,7 +233,7 @@ export function NavbarWithReservations() {
                   alt="Vermilion Routes"
                   width={220}
                   height={55}
-                  className="w-auto h-full object-contain transition-transform group-hover:scale-105 block dark:hidden"
+                  className={`w-auto h-full object-contain transition-transform group-hover:scale-105 ${useLightLogo ? 'hidden' : 'block'} dark:hidden`}
                   priority
                 />
                 <Image quality={100}
@@ -239,7 +241,7 @@ export function NavbarWithReservations() {
                   alt="Vermilion Routes"
                   width={220}
                   height={55}
-                  className="w-auto h-full object-contain transition-transform group-hover:scale-105 hidden dark:block"
+                  className={`w-auto h-full object-contain transition-transform group-hover:scale-105 ${useLightLogo ? 'block' : 'hidden'} dark:block`}
                   priority
                 />
               </div>

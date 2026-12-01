@@ -1,16 +1,18 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Award, Shield, Globe, Users, ArrowRight } from 'lucide-react';
+import { Award, Shield, Globe, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { useSettings } from '@/hooks/useSettings';
 import { useLocale } from 'next-intl';
 import { getLocalizedText } from '@/utils/i18nHelper';
+import { getHeroCommercialCopy } from './hero/HeroDetails';
 
 export function StatsSection() {
   const [mounted, setMounted] = useState(false);
   const { settings } = useSettings();
   const locale = useLocale();
+  const heroTrust = getHeroCommercialCopy(locale);
 
   useEffect(() => {
     setMounted(true);
@@ -120,6 +122,27 @@ export function StatsSection() {
             <p className="text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-300 font-medium uppercase tracking-wider leading-none">
               {getLabel(settings?.about?.metric4Lbl, 3)}
             </p>
+          </div>
+        </div>
+
+        {/*
+         * En móvil, esta sección reúne las cuatro señales de confianza que
+         * aparecen en desktop junto a los CTA. TripAdvisor ya es la tarjeta
+         * destacada de arriba; aquí viven las otras tres, fuera del hero, para
+         * que nunca se superpongan a la descripción ni a la navegación inferior.
+         */}
+        <div className="md:hidden col-span-2 order-4 grid grid-cols-2 gap-2 pt-1">
+          <div className="min-h-12 rounded-xl border border-emerald-500/35 bg-emerald-50/80 dark:bg-emerald-500/10 px-2 py-2 flex items-center justify-center gap-1.5 text-center">
+            <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <span className="text-[10px] leading-tight font-semibold text-emerald-800 dark:text-emerald-200">{heroTrust.mintur}</span>
+          </div>
+          <div className="min-h-12 rounded-xl border border-violet-400/35 bg-violet-50/80 dark:bg-violet-500/10 px-2 py-2 flex items-center justify-center gap-1.5 text-center">
+            <span className="text-violet-500 dark:text-violet-300 text-base leading-none">✦</span>
+            <span className="text-[10px] leading-tight font-semibold text-violet-800 dark:text-violet-200">{heroTrust.tailorMade}</span>
+          </div>
+          <div className="col-span-2 min-h-12 rounded-xl border border-cyan-500/35 bg-cyan-50/80 dark:bg-cyan-500/10 px-2 py-2 flex items-center justify-center gap-1.5 text-center">
+            <CheckCircle2 className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
+            <span className="text-[10px] leading-tight font-semibold text-cyan-800 dark:text-cyan-200">{heroTrust.depositGuarantee}</span>
           </div>
         </div>
 

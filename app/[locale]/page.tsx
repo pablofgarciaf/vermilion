@@ -11,7 +11,6 @@ import { QuoteCtaBand } from '@/components/home/QuoteCtaBand';
 import { HomeBlogSection } from '@/components/home/HomeBlogSection';
 import { AlsoAskedFaq } from '@/components/home/AlsoAskedFaq';
 import { ContactSection } from '@/components/home/ContactSection';
-import AffiliateRegistration from '@/components/home/AffiliateRegistration';
 import { getSeoAlternates, withBrandTail } from '@/utils/seoHelper';
 import { defaultSettings } from '@/lib/seed';
 import { getLocalizedText } from '@/utils/i18nHelper';
@@ -154,10 +153,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <HomeBlogSection />
       </div>
 
-      {/* 9. Programa de embajadores al pie, fuera del embudo del viajero (ancla #affiliate del footer) */}
-      <div className="home-deferred-section">
-        <AffiliateRegistration />
-      </div>
     </div>
   );
 }

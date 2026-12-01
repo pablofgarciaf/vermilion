@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, RefObject } from 'react';
 import gsap from 'gsap';
 import { SlideData } from '@/types';
 import { getLocalizedText } from '@/utils/i18nHelper';
-import { getStandardTemplateHTML } from './HeroDetails';
+import { getHeroCommercialCopy, getStandardTemplateHTML } from './HeroDetails';
 import { isBotOrCrawler } from '@/utils/isBot';
 import { HERO_CARD, HERO_VISIBLE_CARDS } from './heroCardsConfig';
 
@@ -177,10 +177,13 @@ export function useHeroSliderAnimation(params: UseHeroSliderParams) {
         }
 
         set(detailsInactive, { opacity: 0, zIndex: 12 });
-        set(`${detailsInactive} .text`, { y: 100 });
-        set(`${detailsInactive} .title-1`, { y: 100 });
-        set(`${detailsInactive} .title-2`, { y: 100 });
-        set(`${detailsInactive} .desc`, { y: 50 });
+        // El texto debe conservar una posición fija entre escenas. La transición
+        // solo cambia opacidad/fondo; los offsets verticales provocaban que cada
+        // captura mostrara el bloque en una altura distinta.
+        set(`${detailsInactive} .text`, { y: 0 });
+        set(`${detailsInactive} .title-1`, { y: 0 });
+        set(`${detailsInactive} .title-2`, { y: 0 });
+        set(`${detailsInactive} .desc`, { y: 0 });
         set(`${detailsInactive} .cta`, { y: 60 });
 
         set(".progress-sub-foreground", { scaleX: (1 / order.length) * (active + 1) });
@@ -200,8 +203,8 @@ export function useHeroSliderAnimation(params: UseHeroSliderParams) {
         if (loopTimeline) loopTimeline.kill();
         set(".indicator", { x: -window.innerWidth });
 
-        // Diapositiva de saludo / bienvenida dura 10 segundos, y cada plantilla subsiguiente dura 1 segundo más (5.5s)
-        const duration = isFirstSlide ? 10 : 5.5;
+        // La apertura de marca dura 10 s; las nueve escenas restantes, 8 s.
+        const duration = isFirstSlide ? 10 : 8;
         isFirstSlide = false;
 
         loopTimeline = gsap.timeline({
@@ -344,6 +347,7 @@ export function useHeroSliderAnimation(params: UseHeroSliderParams) {
           const detailsInactive = detailsEven ? "#details-odd" : "#details-even";
 
           const currentData = slidesData[order[0]];
+          const commercialCopy = getHeroCommercialCopy(locale);
           const detailsActiveEl = container.querySelector(detailsActive);
           if (detailsActiveEl) {
             const textEl = detailsActiveEl.querySelector('.text span');
@@ -351,8 +355,8 @@ export function useHeroSliderAnimation(params: UseHeroSliderParams) {
             const title2El = detailsActiveEl.querySelector('.title-2 span');
             const descEl = detailsActiveEl.querySelector('.hero-desc-text');
             if (textEl) textEl.textContent = getLocalizedText(currentData.place, locale);
-            if (title1El) title1El.textContent = getLocalizedText(currentData.title, locale);
-            if (title2El) title2El.textContent = getLocalizedText(currentData.title2, locale);
+            if (title1El) title1El.textContent = commercialCopy.headline;
+            if (title2El) title2El.textContent = commercialCopy.subheadline;
             if (descEl) descEl.textContent = getLocalizedText(currentData.description, locale);
           }
 
@@ -400,7 +404,7 @@ export function useHeroSliderAnimation(params: UseHeroSliderParams) {
               }
             });
 
-            set(detailsActive, { zIndex: 22, opacity: 0, x: 0, y: 25 });
+            set(detailsActive, { zIndex: 22, opacity: 0, x: 0, y: 0 });
             gsap.to(container.querySelectorAll(detailsActive), {
               opacity: 1,
               y: 0,

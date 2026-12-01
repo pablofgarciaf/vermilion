@@ -54,6 +54,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   // 2. All Tour itineraries
+  // Travel-trade pages are deliberately available only in their reviewed languages.
+  sitemapEntries.push(
+    {
+      url: `${BASE_URL}/en/travel-trade`,
+      lastModified: LAST_CATALOG_UPDATE,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${BASE_URL}/en/travel-trade`,
+          es: `${BASE_URL}/es/alianzas-comerciales`,
+          'x-default': `${BASE_URL}/en/travel-trade`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/es/alianzas-comerciales`,
+      lastModified: LAST_CATALOG_UPDATE,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${BASE_URL}/en/travel-trade`,
+          es: `${BASE_URL}/es/alianzas-comerciales`,
+          'x-default': `${BASE_URL}/en/travel-trade`,
+        },
+      },
+    },
+  );
+
+  // 3. All Tour itineraries
   for (const tour of mockTours) {
     const tourPath = `/tours/${tour.id}`;
     for (const locale of LOCALES) {

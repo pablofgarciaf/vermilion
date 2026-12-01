@@ -15,7 +15,7 @@ import {
   type PlanTripDetail,
   validatePlanTripContact,
 } from '@/data/planTrip';
-import { trackGenerateLead, trackQuoteFormSubmitted } from '@/lib/analytics/trackLead';
+import { trackEngagement, trackGenerateLead, trackQuoteFormSubmitted } from '@/lib/analytics/trackLead';
 import { useActivePromotion } from '@/hooks/useActivePromotion';
 import { getStoredUserProfile, saveStoredUserProfile } from '@/lib/userProfile';
 
@@ -96,6 +96,7 @@ export function PlanTripModal() {
       setStep(detail.destination ? 2 : 1);
       setError(null);
       setOpen(true);
+      trackEngagement('planner_started', 'plan_trip_modal', detail.destination || 'general');
       document.body.style.overflow = 'hidden';
     };
     window.addEventListener(PLAN_TRIP_EVENT, onOpen);
@@ -176,6 +177,7 @@ export function PlanTripModal() {
         locale,
         currency: 'USD',
       });
+      trackEngagement('planner_completed', 'plan_trip_modal', dest?.leadValue);
       setStatus('done');
     } catch {
       setStatus('idle');

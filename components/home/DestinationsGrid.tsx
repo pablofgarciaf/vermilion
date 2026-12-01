@@ -6,6 +6,7 @@ import { Compass, ArrowRight, Menu } from 'lucide-react';
 import { mockDestinations } from '@/data/mock';
 import { useTranslations, useLocale } from 'next-intl';
 import { useRouter } from 'next/navigation';
+import { trackEngagement } from '@/lib/analytics/trackLead';
 import { getLocalizedText } from '@/utils/i18nHelper';
 import { isBotOrCrawler } from '@/utils/isBot';
 import { prefersReducedMotion } from '@/utils/motion';
@@ -69,6 +70,8 @@ const JOURNEYS_LABELS: Record<string, string> = {
 
 export function DestinationsGrid() {
   const destinations = mockDestinations;
+  // Keep the stage intentional: three signature cards give each route room to breathe.
+  const displayedDestinations = destinations.slice(0, 3);
   const t = useTranslations('destinations');
   const locale = useLocale();
   const router = useRouter();
@@ -103,13 +106,13 @@ export function DestinationsGrid() {
   // Exact px distance between the first card of copy 0 and the first card of copy 1
   // (measured from the DOM so padding/gaps/breakpoint card widths are all accounted for).
   const getCopyWidth = useCallback(() => {
-    const firstId = destinations[0]?.id.toLowerCase();
+    const firstId = displayedDestinations[0]?.id.toLowerCase();
     if (!firstId) return 0;
     const clone = cardRefs.current[`${firstId}-loop-0`];
     const real = cardRefs.current[firstId];
     if (!clone || !real) return 0;
     return real.getBoundingClientRect().left - clone.getBoundingClientRect().left;
-  }, [destinations]);
+  }, [displayedDestinations]);
 
   // Fallback scroll listener to detect visible card on mobile + seamless infinite-loop wrap
   const handleScroll = useCallback(() => {
@@ -204,6 +207,7 @@ export function DestinationsGrid() {
   }, [destinations]);
 
   const handleDestinationClick = (destId: string) => {
+    trackEngagement('destination_category_click', 'home_destinations', destId);
     setActiveDestId(destId);
     const sectionMap: Record<string, string> = {
       ecuador: 'continental',
@@ -220,7 +224,7 @@ export function DestinationsGrid() {
   // 3 identical copies back-to-back for the mobile infinite rail. Copies 0 and 2
   // are hidden on md+ (desktop grid only shows the real middle copy).
   const railItems = [0, 1, 2].flatMap((copyIdx) =>
-    destinations.map((dest, destIndex) => ({ dest, destIndex, copyIdx }))
+    displayedDestinations.map((dest, destIndex) => ({ dest, destIndex, copyIdx }))
   );
 
   return (
@@ -244,7 +248,7 @@ export function DestinationsGrid() {
         </div>
 
         <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-3.5 py-1.5 rounded-full border border-emerald-200/80 dark:border-emerald-800/80 shadow-xs self-start sm:self-end">
-          <span>{destinations.length} {locale === 'es' ? 'Destinos Exclusivos' : 'Signature Regions'}</span>
+          <span>{displayedDestinations.length} {locale === 'es' ? 'Destinos Exclusivos' : 'Signature Regions'}</span>
         </div>
       </div>
 
@@ -252,7 +256,7 @@ export function DestinationsGrid() {
       <div
         ref={scrollContainerRef}
         onScroll={handleScroll}
-        className="flex md:grid md:grid-cols-4 gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0"
+        className="flex md:grid md:grid-cols-3 gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0"
       >
         {railItems.map(({ dest, destIndex, copyIdx }) => {
           const pool = DESTINATION_IMAGE_POOLS[dest.id] || [dest.imageUrl];

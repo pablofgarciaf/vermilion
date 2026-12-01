@@ -207,6 +207,9 @@ export function TourCarousel({ tours, showFilters = true }: TourCarouselProps) {
   // Visible card indices: prev, current, next (3 at once on desktop)
   const prevIdx = (currentIndex - 1 + total) % total;
   const nextIdx = (currentIndex + 1) % total;
+  const categoryIndices = Array.from(new Set(
+    [0, 1, 2].map((offset) => (currentIndex + offset) % total)
+  ));
 
   return (
     <div className="space-y-6">
@@ -277,7 +280,26 @@ export function TourCarousel({ tours, showFilters = true }: TourCarouselProps) {
         {/* 🎨 AJUSTE ESCENARIO CARRUSEL ESCRITORIO:
             - h-[510px]: Alto total del contenedor del carrusel */}
         {/* Desktop View */}
-        {total <= 3 ? (
+        {activeFilter !== 'all' ? (
+          <div
+            aria-hidden={isMobileDevice ? 'true' : undefined}
+            className={`hidden md:grid items-stretch gap-5 w-full px-8 py-2 min-h-[490px] ${
+              total === 2 ? 'grid-cols-2 max-w-5xl mx-auto' : 'grid-cols-3'
+            }`}
+          >
+            {categoryIndices.map((idx) => {
+              const tour = filteredTours[idx];
+              return (
+              <div key={tour.id} onClick={() => goTo(idx)} className="min-w-0 w-full cursor-pointer">
+                <TourCard
+                  tour={tour}
+                  className="h-[470px] w-full rounded-3xl drop-shadow-xl border border-zinc-200/50 dark:border-zinc-800/80"
+                />
+              </div>
+              );
+            })}
+          </div>
+        ) : total <= 3 ? (
           <div aria-hidden={isMobileDevice ? 'true' : undefined} className="hidden md:flex flex-row justify-center items-center gap-6 w-full py-4 min-h-[490px]">
             {filteredTours.map((tour) => (
               <div key={tour.id} className="w-[320px] lg:w-[340px]">
@@ -367,7 +389,7 @@ export function TourCarousel({ tours, showFilters = true }: TourCarouselProps) {
               suppressHydrationWarning
               aria-label="Previous expedition"
               className={`absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/95 dark:bg-zinc-900/95 rounded-full shadow-xl border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-700 dark:text-zinc-200 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 hover:scale-110 transition-[transform,opacity,color,background-color,border-color] duration-200 z-30 opacity-0 group-hover/carousel:opacity-100 cursor-pointer ${
-                total <= 3 ? 'md:hidden' : ''
+                activeFilter === 'all' && total <= 3 ? 'md:hidden' : ''
               }`}
             >
               <ChevronLeft className="w-5 h-5" />
@@ -377,7 +399,7 @@ export function TourCarousel({ tours, showFilters = true }: TourCarouselProps) {
               suppressHydrationWarning
               aria-label="Next expedition"
               className={`absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/95 dark:bg-zinc-900/95 rounded-full shadow-xl border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-700 dark:text-zinc-200 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 hover:scale-110 transition-[transform,opacity,color,background-color,border-color] duration-200 z-30 opacity-0 group-hover/carousel:opacity-100 cursor-pointer ${
-                total <= 3 ? 'md:hidden' : ''
+                activeFilter === 'all' && total <= 3 ? 'md:hidden' : ''
               }`}
             >
               <ChevronRight className="w-5 h-5" />
@@ -389,7 +411,7 @@ export function TourCarousel({ tours, showFilters = true }: TourCarouselProps) {
       {/* ── Dot Indicators + Counter ── */}
       <div className="flex flex-col items-center gap-3">
         {/* Dot track */}
-        <div className={`flex items-center gap-1 ${total <= 3 ? 'md:hidden' : ''}`}>
+        <div className={`flex items-center gap-1 ${activeFilter === 'all' && total <= 3 ? 'md:hidden' : ''}`}>
           {filteredTours.map((_, idx) => (
             <button
               key={idx}
@@ -412,10 +434,10 @@ export function TourCarousel({ tours, showFilters = true }: TourCarouselProps) {
 
         {/* Counter */}
         <p className="text-xs text-zinc-400 dark:text-zinc-500 font-medium tracking-wide">
-          <span className={`font-bold text-zinc-700 dark:text-zinc-300 ${total <= 3 ? 'md:hidden' : ''}`}>{currentIndex + 1}</span>
-          <span className={`mx-1 ${total <= 3 ? 'md:hidden' : ''}`}>/</span>
-          <span className={total <= 3 ? 'md:hidden' : ''}>{total}</span>
-          <span className={`mx-2 text-zinc-300 ${total <= 3 ? 'md:hidden' : ''}`}>·</span>
+          <span className={`font-bold text-zinc-700 dark:text-zinc-300 ${activeFilter === 'all' && total <= 3 ? 'md:hidden' : ''}`}>{currentIndex + 1}</span>
+          <span className={`mx-1 ${activeFilter === 'all' && total <= 3 ? 'md:hidden' : ''}`}>/</span>
+          <span className={activeFilter === 'all' && total <= 3 ? 'md:hidden' : ''}>{total}</span>
+          <span className={`mx-2 text-zinc-300 ${activeFilter === 'all' && total <= 3 ? 'md:hidden' : ''}`}>·</span>
           <span>
             {(() => {
               const count = filteredTours.length;

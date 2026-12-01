@@ -2,60 +2,87 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { Star, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import { useLocale } from 'next-intl';
 
 const SPLASH_TEXTS: Record<string, {
   rating: string;
+  mintur: string;
+  tailorMade: string;
+  depositGuarantee: string;
   headline: string;
   subheadline: string;
   worlds: [string, string, string, string];
 }> = {
   es: {
-    rating: '5.0 Excelencia en TripAdvisor',
-    headline: 'Los Mejores Tours Privados y a Medida de Ecuador & Galápagos',
+    rating: 'Excelencia en TripAdvisor',
+    mintur: 'Licencia Oficial Mintur #1793215456001',
+    tailorMade: 'Viajes a medida para cada viajero',
+    depositGuarantee: 'Garantía de depósito protegido al 100%',
+    headline: 'Los Mejores Tours Privados en Ecuador y Galápagos',
     subheadline: 'Guías Nativos Certificados • Expediciones Exclusivas',
     worlds: ['Galápagos', 'Andes', 'Amazonas', 'Pacífico']
   },
   en: {
-    rating: '5.0 Rating Excellence on TripAdvisor',
-    headline: 'The Best Private & Tailor-Made Tours in Ecuador & Galapagos',
+    rating: 'Rating Excellence on TripAdvisor',
+    mintur: 'Official Mintur License #1793215456001',
+    tailorMade: 'Tailor-made journeys for every traveler',
+    depositGuarantee: '100% deposit protection guarantee',
+    headline: 'The Best Private Tours in Ecuador & Galapagos',
     subheadline: 'Certified Native Guides • Exclusive Expeditions',
     worlds: ['Galapagos', 'Andes', 'Amazon', 'Pacific']
   },
   fr: {
-    rating: '5.0 Excellence sur TripAdvisor',
-    headline: 'Les Meilleurs Circuits Privés & Sur Mesure en Équateur et Galapagos',
+    rating: 'Excellence sur TripAdvisor',
+    mintur: 'Licence officielle Mintur #1793215456001',
+    tailorMade: 'Voyages sur mesure pour chaque voyageur',
+    depositGuarantee: 'Garantie de dépôt protégé à 100 %',
+    headline: 'Les Meilleurs Circuits Privés en Équateur et Galapagos',
     subheadline: 'Guides Locaux Certifiés • Expéditions Exclusives',
     worlds: ['Galapagos', 'Andes', 'Amazonie', 'Pacifique']
   },
   de: {
-    rating: '5.0 Spitzenbewertung auf TripAdvisor',
-    headline: 'Die besten privaten & maßgeschneiderten Touren in Ecuador & Galapagos',
+    rating: 'Spitzenbewertung auf TripAdvisor',
+    mintur: 'Offizielle Mintur-Lizenz #1793215456001',
+    tailorMade: 'Maßgeschneiderte Reisen für jeden Gast',
+    depositGuarantee: '100 % Schutzgarantie für Ihre Anzahlung',
+    headline: 'Die besten privaten Touren in Ecuador & Galapagos',
     subheadline: 'Zertifizierte einheimische Guides • Exklusive Expeditionen',
     worlds: ['Galapagos', 'Anden', 'Amazonas', 'Pazifik']
   },
   it: {
-    rating: '5.0 Eccellenza su TripAdvisor',
-    headline: 'I Migliori Tour Privati e su Misura in Ecuador e Galapagos',
+    rating: 'Eccellenza su TripAdvisor',
+    mintur: 'Licenza ufficiale Mintur #1793215456001',
+    tailorMade: 'Viaggi su misura per ogni viaggiatore',
+    depositGuarantee: 'Garanzia di protezione del deposito al 100%',
+    headline: 'I Migliori Tour Privati in Ecuador e Galapagos',
     subheadline: 'Guide Locali Certificate • Spedizioni Esclusive',
     worlds: ['Galapagos', 'Ande', 'Amazzonia', 'Pacifico']
   },
   pt: {
-    rating: '5.0 Excelência no TripAdvisor',
-    headline: 'Os Melhores Passeios Privados e Sob Medida no Equador e Galápagos',
+    rating: 'Excelência no TripAdvisor',
+    mintur: 'Licença oficial Mintur #1793215456001',
+    tailorMade: 'Viagens sob medida para cada viajante',
+    depositGuarantee: 'Garantia de proteção do depósito a 100%',
+    headline: 'Os Melhores Passeios Privados no Equador e Galápagos',
     subheadline: 'Guias Nativos Certificados • Expedições Exclusivas',
     worlds: ['Galápagos', 'Andes', 'Amazonas', 'Pacífico']
   },
   ja: {
-    rating: 'TripAdvisor で5.0評価の卓越性',
-    headline: 'エクアドル＆ガラパゴス最高のプライベート＆オーダーメイドツアー',
+    rating: 'TripAdvisor 評価の卓越性',
+    mintur: 'エクアドル観光省公式認定 #1793215456001',
+    tailorMade: 'お客様ごとのオーダーメイド旅行',
+    depositGuarantee: '手付金を100%保護する保証',
+    headline: 'エクアドルとガラパゴスの最高のプライベートツアー',
     subheadline: '認定ネイティブガイド • 特別なプライベート探検',
     worlds: ['ガラパゴス', 'アンデス', 'アマゾン', '太平洋']
   },
   zh: {
-    rating: 'TripAdvisor 获5.0满分卓越好评',
-    headline: '厄瓜多尔与加拉帕戈斯顶级私人定制旅行',
+    rating: 'TripAdvisor 卓越好评',
+    mintur: '厄瓜多尔旅游部官方执照 #1793215456001',
+    tailorMade: '为每位旅客量身定制的旅程',
+    depositGuarantee: '100% 定金保护保障',
+    headline: '厄瓜多尔与加拉帕戈斯顶级私人旅行',
     subheadline: '专业持证本地向导 • 专属尊贵探险',
     worlds: ['加拉帕戈斯', '安第斯', '亚马逊', '太平洋']
   }
@@ -107,20 +134,6 @@ export function SplashScreen() {
 
       {/* Overlay Content */}
       <div className="relative z-10 flex flex-col items-center justify-center text-center px-4 max-w-3xl mx-auto pt-16 sm:pt-20 md:pt-16">
-
-        {/* Top VIP Trust Badge */}
-        <div
-          id="splash-top-badge"
-          className="mb-2.5 sm:mb-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold shadow-2xl animate-fade-in"
-        >
-          <div className="flex items-center gap-0.5 text-amber-400">
-            {[...Array(5)].map((_, i) => (
-              <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-            ))}
-          </div>
-          <span className="text-zinc-200">|</span>
-          <span className="tracking-wide">{text.rating}</span>
-        </div>
 
         {/* "ALL YOU NEED IS" Colorful Vibrant Typo - Primary H1 for Landing Page */}
         <div id="splash-text-content" className="flex flex-col items-center justify-center mb-2.5 sm:mb-3">
@@ -179,6 +192,26 @@ export function SplashScreen() {
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <span>{text.subheadline}</span>
           </p>
+        </div>
+
+        {/* Four compact trust bars: balanced 2 × 2 layout */}
+        <div id="splash-trust-grid" className="grid grid-cols-2 gap-2.5 sm:gap-3 w-full max-w-[760px] mb-3 text-[10px] sm:text-xs md:text-sm font-semibold">
+          <div className="min-h-9 rounded-full border border-amber-400/60 bg-black/60 px-3 py-2 text-amber-300 flex items-center justify-center gap-1.5 text-center">
+            <span aria-hidden="true" className="text-amber-400 tracking-tight">★</span>
+            <span className="text-white/90">5.0 · {text.rating}</span>
+          </div>
+          <div className="min-h-9 rounded-full border border-emerald-400/60 bg-black/60 px-3 py-2 text-emerald-300 flex items-center justify-center gap-1.5 text-center">
+            <ShieldCheck className="w-4 h-4 shrink-0" />
+            <span>{text.mintur}</span>
+          </div>
+          <div className="min-h-9 rounded-full border border-violet-300/60 bg-black/60 px-3 py-2 text-violet-200 flex items-center justify-center gap-1.5 text-center">
+            <span aria-hidden="true" className="text-violet-300">✦</span>
+            <span>{text.tailorMade}</span>
+          </div>
+          <div className="min-h-9 rounded-full border border-cyan-400/60 bg-black/60 px-3 py-2 text-cyan-200 flex items-center justify-center gap-1.5 text-center">
+            <span aria-hidden="true" className="text-cyan-300">✓</span>
+            <span>{text.depositGuarantee}</span>
+          </div>
         </div>
 
         {/* 4 Worlds Subtext Pills */}

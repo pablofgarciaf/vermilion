@@ -4,7 +4,7 @@
  */
 export const DESTINATION_STARTING_PRICES: Record<string, number> = {
   ecuador: 950,
-  galapagos: 1050,
+  galapagos: 1790,
   combined: 2290,
   'full-day': 85,
 };

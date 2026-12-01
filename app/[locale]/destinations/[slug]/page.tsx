@@ -164,7 +164,7 @@ export default async function DestinationPage({
       )}
 
       {/* PORTADA */}
-      <section className="relative h-[70vh] min-h-[400px] sm:min-h-[650px] w-full">        <Image
+      <section className="relative h-[calc(100svh-56px)] min-h-[620px] md:h-[70vh] md:min-h-[400px] sm:min-h-[650px] w-full">        <Image
         src={dest.image}
         alt={name}
         fill
@@ -193,17 +193,17 @@ export default async function DestinationPage({
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
-        <div className="absolute inset-x-0 bottom-24 max-w-5xl mx-auto px-6 pb-12">          <Link
+        <div className="absolute inset-x-0 bottom-[72px] sm:bottom-24 max-w-5xl mx-auto px-5 sm:px-6 pb-6 sm:pb-12">          <Link
           href={`/${locale}/tours`}
           className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300 hover:text-emerald-200 transition-colors mb-4"
         >
           <MapPin className="w-3.5 h-3.5" />
           {ui('allDestinations')}
         </Link>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-3 hero-title-shadow">
+          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-3 hero-title-shadow">
             {name}
           </h1>
-          <p className="text-base sm:text-lg text-zinc-100 max-w-3xl leading-relaxed hero-title-shadow">{t(dest.intro as any)}</p>
+          <p className="text-[15px] sm:text-lg text-zinc-100 max-w-3xl leading-relaxed hero-title-shadow">{t(dest.intro as any)}</p>
         </div>
         {/* Curva de transición estilo revista premium */}
         <div className="absolute -bottom-1 left-0 right-0 z-10 pointer-events-none" aria-hidden="true">

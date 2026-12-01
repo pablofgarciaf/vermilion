@@ -148,6 +148,14 @@ export interface BookingRequest {
   marketingConsent?: boolean;
   marketingConsentAt?: string;
   marketingConsentSource?: string;
+  /** Clasificación comercial; B2B identifica una consulta de alianza, no una reserva. */
+  leadType?: 'b2c' | 'b2b' | 'ambassador';
+  company?: string;
+  jobTitle?: string;
+  country?: string;
+  website?: string;
+  markets?: string;
+  estimatedVolume?: string;
   utm_source?: string;
   utm_medium?: string;
   utm_campaign?: string;
