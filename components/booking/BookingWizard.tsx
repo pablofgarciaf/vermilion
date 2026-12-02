@@ -19,6 +19,7 @@ import { getStoredUserProfile, saveStoredUserProfile } from '@/lib/userProfile';
 import { generateBookingCode } from '@/lib/bookings';
 import { useLuxury } from '@/components/providers/LuxuryThemeProvider';
 import { trackCommercialFunnel } from '@/lib/analytics/trackLead';
+import { BookingTrustPanel } from './BookingTrustPanel';
 const BOOKING_SUBNAV_I18N: Record<string, { defaultTitle: string; estimatedTotal: string; support: string; waPrefix: string }> = {
   es: {
     defaultTitle: 'Expedición a Medida en Ecuador & Galápagos',
@@ -112,14 +113,6 @@ function BookingSubNav({ primaryTour, pricing, locale }: { primaryTour: Tour | n
                 width={145}
                 height={36}
                 className="w-auto h-full object-contain block dark:hidden"
-                priority
-              />
-              <Image
-                src="/logo_blanco.png"
-                alt="Vermilion Routes"
-                width={145}
-                height={36}
-                className="w-auto h-full object-contain hidden dark:block"
                 priority
               />
             </div>
@@ -861,6 +854,19 @@ export function BookingWizard() {
     }
   }, [searchParams]);
 
+  const applyAffiliateCode = async (rawCode: string) => {
+    const trimmedRef = rawCode.toLowerCase().trim();
+    if (!trimmedRef) return;
+    setIsValidatingAffiliate(true);
+    try {
+      const data = await getAffiliateByCode(trimmedRef);
+      setAffiliateRef(data ? trimmedRef : null);
+      setAffiliateData(data || null);
+    } finally {
+      setIsValidatingAffiliate(false);
+    }
+  };
+
   const [date, setDate] = useState<string>('');
   const [adults, setAdults] = useState<number>(2);
   const [children, setChildren] = useState<number>(0);
@@ -1130,7 +1136,10 @@ export function BookingWizard() {
     if (selectedTours.length === 0) return { label: w.selectTourPrompt || 'Select a tour above', ref: null, ready: false };
     if (!date) return { label: w.chooseDatePrompt || 'Step 2: Choose your travel date', ref: dateRef, ready: false };
     if (!contactInfo.name.trim() || !contactInfo.email.trim()) return { label: w.fillContactPrompt || 'Step 4: Fill in your contact details', ref: contactRef, ready: false };
-    return { label: `${w.proceedPayment || 'Proceed to Payment'} - $${pricing.total.toLocaleString('en-US')} USD`, ref: null, ready: true };
+    // Keep the fixed mobile CTA focused on the action. The full amount remains
+    // visible in the booking summary, avoiding clipped values that can look like
+    // an incorrect low price on narrow screens.
+    return { label: w.proceedPayment || 'Proceed to Payment', ref: null, ready: true };
   };
   const mobileCTA = getMobileCTA();
   const filteredTours = filterTours(mockTours, activeFilter);
@@ -1626,6 +1635,7 @@ export function BookingWizard() {
             </div>
 
             {/* DESPLEGABLE CON EL RESTO DE TOURS DEL CATÁLOGO (AL FONDO PARA EVITAR SOBRECARGA) */}
+            <BookingTrustPanel className="mb-4" />
             <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800">
               <button
                 type="button"
@@ -1737,7 +1747,7 @@ export function BookingWizard() {
           </div>
         </div>
 
-        <div className="lg:col-span-4 sticky top-24 self-start">
+        <div className="lg:col-span-4 lg:-mt-12 sticky top-20 self-start">
           <PriceCalculator
             tours={selectedTours}
             pricing={pricing}
@@ -1749,6 +1759,7 @@ export function BookingWizard() {
             }}
             step={3}
             onContinue={handleCheckout}
+            onApplyAffiliateCode={applyAffiliateCode}
             canContinue={isFormComplete()}
             isProcessing={isProcessing}
             affiliateRef={affiliateRef}

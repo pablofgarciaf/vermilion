@@ -1221,11 +1221,7 @@ export default function CheckoutPaymentPage() {
               </div>
             </header>
 
-            {/* ── BLOQUE REASEGURADOR FIDUCIARIO "ANTES DE PAGAR" (PRE-PAYMENT ASSURANCE) ── */}
-            <section
-              aria-label="Fiduciary Pre-Payment Assurance"
-              className="bg-gradient-to-br from-amber-500/[0.08] via-emerald-500/[0.05] to-teal-500/[0.07] dark:from-amber-400/[0.06] dark:via-zinc-900/90 dark:to-emerald-950/40 border border-amber-300/60 dark:border-amber-500/30 rounded-3xl p-5 sm:p-7 shadow-lg shadow-amber-950/5 space-y-5"
-            >
+            {false && (<>
               {/* Header con Badges Fiduciarios Mandatorios */}
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-amber-200/50 dark:border-amber-500/20">
                 <div className="flex items-center gap-3">
@@ -1323,7 +1319,7 @@ export default function CheckoutPaymentPage() {
                   </a>
                 </div>
               </div>
-            </section>
+            </>)}
 
             {/* LAS 2 COLUMNAS (50% / 50% en pantallas grandes) */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
@@ -1720,16 +1716,16 @@ export default function CheckoutPaymentPage() {
             </div>
 
             {/* Support & Trust Footer */}
-            <div className="w-full pt-4 space-y-4 max-w-3xl mx-auto">
+            <div className="w-full mt-2 pt-6 border-t border-stone-200/80 dark:border-zinc-800/80 space-y-5 max-w-5xl mx-auto">
               {/* Direct Concierge Channels */}
-              <div className="text-center space-y-2.5">
-                <p className="text-xs font-medium text-stone-500 dark:text-zinc-400">
+              <div className="rounded-2xl bg-stone-50/80 dark:bg-zinc-900/50 border border-stone-200/70 dark:border-zinc-800 p-4 sm:p-5 text-center space-y-3">
+                <p className="text-xs sm:text-sm font-medium text-stone-600 dark:text-zinc-300">
                   {t('conciergeHelp')}
                 </p>
-                <div className="flex flex-wrap items-center justify-center gap-2.5">
+                <div className="flex flex-wrap items-center justify-center gap-2">
                   <a
                     href="tel:+13022041881"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-blue-600/30 dark:border-blue-500/40 bg-blue-50/80 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-800 dark:text-blue-300 font-bold text-xs transition-all hover:scale-[1.02] active:scale-95 shadow-xs"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-blue-600/20 dark:border-blue-500/30 bg-white dark:bg-zinc-950/50 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-blue-800 dark:text-blue-300 font-bold text-xs transition-colors active:scale-95"
                   >
                     <Phone className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
                     <span>{t('usConciergeTitle')}: +1 (302) 204-1881</span>
@@ -1741,21 +1737,21 @@ export default function CheckoutPaymentPage() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-emerald-600/30 dark:border-emerald-500/40 bg-emerald-50/80 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-bold text-xs transition-all hover:scale-[1.02] active:scale-95 shadow-xs"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-emerald-600/20 dark:border-emerald-500/30 bg-white dark:bg-zinc-950/50 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-bold text-xs transition-colors active:scale-95"
                   >
                     <MessageCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>{t('ecWhatsAppTitle')}: +593 99 404 8458</span>
                   </a>
                 </div>
 
-                <p className="text-[11px] text-stone-500 dark:text-zinc-400 max-w-xl mx-auto pt-1">
+                <p className="text-[10px] text-stone-500 dark:text-zinc-500 max-w-2xl mx-auto">
                   {t('bilingualOperatorsNotice')}
                 </p>
               </div>
 
               {/* Fiduciary Mandated Trust Badges */}
-              <div className="pt-3 border-t border-stone-200 dark:border-zinc-800/80">
-                <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 pb-2 text-[11px] font-semibold text-stone-600 dark:text-zinc-400">
+              <div className="pt-1">
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pb-2 text-[10px] font-semibold text-stone-500 dark:text-zinc-500">
                   <a
                     href="https://www.tripadvisor.com/Attraction_Review-g294308-d26260308-Reviews-Vermilion_Routes-Quito_Pichincha_Province.html"
                     target="_blank"

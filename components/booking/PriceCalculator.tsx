@@ -1,9 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { PricingDetails } from '@/lib/pricing';
 import { Tour } from '@/types';
-import { Users, Info, ArrowRight, Wallet, CalendarDays, Ticket, Sparkles, ShieldCheck, Award, Phone, CheckCircle2 } from 'lucide-react';
+import { Users, Info, ArrowRight, Wallet, CalendarDays, Ticket, Sparkles } from 'lucide-react';
 import { useLocale } from 'next-intl';
 import { getLocalizedText } from '@/utils/i18nHelper';
 
@@ -13,6 +13,7 @@ interface PriceCalculatorProps {
   date: string | null;
   contactInfo?: { name: string; email: string; phone?: string; notes?: string };
   onContinue: () => void;
+  onApplyAffiliateCode?: (code: string) => void;
   canContinue: boolean;
   step: number;
   affiliateRef?: string | null;
@@ -43,6 +44,8 @@ const PRICE_CALC_I18N: Record<string, {
   trustDeposit?: string;
   trustReassurance?: string;
   conciergeHelpNotice?: string;
+  ambassadorCodePlaceholder?: string;
+  applyAmbassador?: string;
 }> = {
   es: {
     emptyTitle: 'Resumen de Reserva',
@@ -67,6 +70,8 @@ const PRICE_CALC_I18N: Record<string, {
     trustDeposit: '100% Deposit Protection Guarantee',
     trustReassurance: 'Antes de pagar: Puedes congelar el precio o promoción actual con total certeza. Incluye Garantía Médica con devolución íntegra ante emergencias.',
     conciergeHelpNotice: 'Concierge: EE.UU. +1 (302) 204-1881 • WhatsApp EC +593 99 404 8458',
+    ambassadorCodePlaceholder: 'Código de embajador',
+    applyAmbassador: 'Aplicar',
   },
   en: {
     emptyTitle: 'Booking Summary',
@@ -91,6 +96,8 @@ const PRICE_CALC_I18N: Record<string, {
     trustDeposit: '100% Deposit Protection Guarantee',
     trustReassurance: 'Before paying: Lock in the current rate or promo with full confidence. Includes Medical Guarantee with full refunds for verifiable emergencies.',
     conciergeHelpNotice: 'Concierge: US +1 (302) 204-1881 • WhatsApp EC +593 99 404 8458',
+    ambassadorCodePlaceholder: 'Ambassador code',
+    applyAmbassador: 'Apply',
   },
   fr: {
     emptyTitle: 'Résumé de Réservation',
@@ -225,6 +232,7 @@ export function PriceCalculator({
   date,
   contactInfo,
   onContinue,
+  onApplyAffiliateCode,
   canContinue,
   step,
   affiliateRef,
@@ -233,6 +241,7 @@ export function PriceCalculator({
 }: PriceCalculatorProps) {
   const locale = useLocale();
   const t = PRICE_CALC_I18N[locale] || PRICE_CALC_I18N['en'];
+  const [affiliateCodeInput, setAffiliateCodeInput] = useState('');
 
   if (!tours || tours.length === 0) {
     return (
@@ -258,28 +267,22 @@ export function PriceCalculator({
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-900 rounded-3xl p-6 sm:p-8 border border-zinc-200/90 dark:border-zinc-800 shadow-xl sticky top-28">
-      <h3 className="font-serif text-xl font-bold text-zinc-900 dark:text-white mb-6">
+    <div className="bg-white dark:bg-zinc-900 rounded-3xl p-4 sm:p-5 border border-zinc-200/90 dark:border-zinc-800 shadow-xl">
+      <h3 className="font-serif text-lg sm:text-xl font-bold text-zinc-900 dark:text-white mb-3">
         {t.summaryTitle}
       </h3>
 
-      <div className="space-y-4 mb-8 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+      <div className="space-y-2 mb-3 max-h-[210px] overflow-y-auto pr-1 custom-scrollbar">
         {tours.map(tour => {
           const isDailyTour = tour.durationDays === 1 || (typeof tour.duration === 'object' && String(tour.duration.en || '').includes('1 DAY'));
-          const displayedPrice = tier === 'vip' && !isDailyTour
-            ? tour.price4Star || Math.round((tour.price3Star || tour.price || 1050) * 1.2)
-            : tour.price3Star || tour.price || 1050;
-
           return (
-          <div key={tour.id} className="flex gap-4 items-start bg-zinc-50 dark:bg-zinc-800/30 p-2.5 rounded-2xl border border-zinc-100 dark:border-zinc-800">
-            <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 bg-zinc-100 dark:bg-zinc-800">
-              <img src={tour.imageUrl} alt={getLocalizedText(tour.title, locale)} width={56} height={56} className="w-full h-full object-cover" />
+          <div key={tour.id} className="flex gap-3 items-start bg-zinc-50 dark:bg-zinc-800/30 p-2 rounded-2xl border border-zinc-100 dark:border-zinc-800">
+            <div className="w-12 h-12 rounded-xl overflow-hidden shrink-0 bg-zinc-100 dark:bg-zinc-800">
+              <img src={tour.imageUrl} alt={getLocalizedText(tour.title, locale)} width={48} height={48} className="w-full h-full object-cover" />
             </div>
             <div className="flex-1">
-              <h4 className="font-bold text-sm text-zinc-900 dark:text-white pr-2 leading-snug">{getLocalizedText(tour.title, locale)}</h4>              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 flex items-center justify-between">
-                <span>{getLocalizedText(tour.duration, locale)}</span>
-                <span className="font-semibold text-zinc-900 dark:text-white">${formatAmount(displayedPrice)}</span>
-              </p>
+              <h4 className="font-bold text-sm text-zinc-900 dark:text-white pr-2 leading-snug">{getLocalizedText(tour.title, locale)}</h4>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">{getLocalizedText(tour.duration, locale)}</p>
             </div>
           </div>
           );
@@ -295,11 +298,11 @@ export function PriceCalculator({
         )}
       </div>
 
-      <div className="space-y-3 pt-6 border-t border-zinc-100 dark:border-zinc-800/80 mb-6" suppressHydrationWarning>
+      <div className="space-y-2 pt-3 border-t border-zinc-100 dark:border-zinc-800/80 mb-3" suppressHydrationWarning>
         {pricing.adultsCount > 0 && (
           <div className="flex justify-between text-sm">
             <span className="text-zinc-500 dark:text-zinc-400">
-              {t.adultsLabel} ({pricing.adultsCount} x ${formatAmount(pricing.basePricePerAdult)})
+              {t.adultsLabel} ({pricing.adultsCount})
             </span>
             <span className="font-medium text-zinc-900 dark:text-white">
               ${formatAmount(pricing.adultsTotal - (pricing.singleSupplementApplied ? (pricing.singleSupplementAmount || 0) : 0))}
@@ -316,26 +319,12 @@ export function PriceCalculator({
           </div>
         )}
 
-        {pricing.singleSupplementApplied && (
-          <div className="flex justify-between text-sm mt-2 pt-2 border-t border-zinc-100/50 dark:border-zinc-800/50">
-            <span className="text-amber-700 dark:text-amber-400 font-semibold">{t.singleSupplement}</span>
-            <span className="font-bold text-amber-700 dark:text-amber-400">
-              +${formatAmount(pricing.singleSupplementAmount || 0)}
-            </span>
-          </div>
-        )}
-
         {pricing.childrenCount > 0 && (
           <div className="flex justify-between text-sm">
             <span className="text-zinc-500 dark:text-zinc-400">{t.childrenLabel} ({pricing.childrenCount} x ${formatAmount(pricing.basePricePerChild)})</span>
             <span className="font-medium text-zinc-900 dark:text-white">${formatAmount(pricing.childrenTotal)}</span>
           </div>
         )}
-
-        <div className="flex justify-between text-sm pt-2">
-          <span className="text-zinc-900 dark:text-white font-medium">{t.subtotal}</span>
-          <span className="font-medium text-zinc-900 dark:text-white">${formatAmount(pricing.subtotal)}</span>
-        </div>
 
         {pricing.groupDiscountAmount > 0 && (
           <div className="flex justify-between text-sm text-emerald-600 dark:text-emerald-400 font-medium bg-emerald-50 dark:bg-emerald-950/30 p-2 rounded-lg mt-2">
@@ -359,58 +348,44 @@ export function PriceCalculator({
         )}
       </div>
 
-      <div className="pt-6 border-t border-zinc-200 dark:border-zinc-800 flex items-end justify-between mb-8" suppressHydrationWarning>
+      <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-end justify-between mb-3" suppressHydrationWarning>
         <div>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 font-medium uppercase tracking-wider mb-1">{t.totalToPay}</p>
           <div className="flex items-center gap-1">
             <span className="text-sm font-semibold text-zinc-400">USD</span>
-            <span className="text-3xl font-bold text-emerald-600 dark:text-emerald-400">
+        <span className="text-xl font-bold text-emerald-600 dark:text-emerald-400">
               ${formatAmount(finalPayableTotal)}
             </span>
           </div>
         </div>
       </div>
 
-      {/* Fiduciary Pre-Payment Badges & Guarantee Callout */}
-      <div className="mb-6 p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-500/30 space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] sm:text-[11px] font-bold text-stone-800 dark:text-zinc-200">
-          <a
-            href="https://www.tripadvisor.com/Attraction_Review-g294308-d26260308-Reviews-Vermilion_Routes-Quito_Pichincha_Province.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1 text-amber-700 dark:text-amber-300 hover:underline"
-          >
-            <Award className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-            <span>{t.trustTripAdvisor || 'TripAdvisor 5.0 (52 Verified Reviews)'}</span>
-          </a>
-          <span className="flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
-            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-            <span>{t.trustMintur || 'Licencia Mintur #1793215456001'}</span>
-          </span>
-          <span className="flex items-center gap-1 text-teal-700 dark:text-teal-400">
-            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-            <span>{t.trustDeposit || '100% Deposit Protection Guarantee'}</span>
-          </span>
+      {onApplyAffiliateCode && !hasAffiliateDiscount && (
+        <div className="mb-4 rounded-xl border border-amber-200/80 bg-amber-50/60 p-2.5 dark:border-amber-800/40 dark:bg-amber-950/20">
+          <div className="flex items-center gap-2">
+            <input
+              value={affiliateCodeInput}
+              onChange={(event) => setAffiliateCodeInput(event.target.value)}
+              placeholder={t.ambassadorCodePlaceholder || 'Ambassador code'}
+              className="min-w-0 flex-1 rounded-lg border border-amber-200 bg-white px-3 py-2 text-xs text-zinc-900 outline-none focus:border-amber-500 dark:border-amber-800/60 dark:bg-zinc-950 dark:text-white"
+              aria-label={t.ambassadorCodePlaceholder || 'Ambassador code'}
+            />
+            <button
+              type="button"
+              onClick={() => onApplyAffiliateCode(affiliateCodeInput)}
+              className="rounded-lg bg-amber-500 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-amber-600"
+            >
+              {t.applyAmbassador || 'Apply'}
+            </button>
+          </div>
         </div>
-
-        <p className="text-[11px] text-stone-600 dark:text-zinc-300 leading-snug">
-          {t.trustReassurance || 'Antes de pagar: Puedes congelar el precio o promoción actual con total certeza. Incluye Garantía Médica con devolución íntegra ante emergencias.'}
-        </p>
-
-        <div className="pt-2 border-t border-amber-200/60 dark:border-amber-500/20 flex flex-wrap items-center justify-between gap-2 text-[10px] text-stone-500 dark:text-zinc-400">
-          <span className="flex items-center gap-1 font-semibold text-stone-700 dark:text-zinc-200">
-            <Phone className="w-3 h-3 text-blue-600 dark:text-blue-400 shrink-0" />
-            <span>{t.conciergeHelpNotice || 'Concierge: EE.UU. +1 (302) 204-1881 • WhatsApp EC +593 99 404 8458'}</span>
-          </span>
-          <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">100% Bilingüe</span>
-        </div>
-      </div>
+      )}
 
       <button
         type="button"
         onClick={onContinue}
         disabled={isProcessing}
-        className={`w-full flex items-center justify-center gap-2 px-6 py-4 rounded-2xl font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition-all duration-300 border-none ${
+        className={`w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition-all duration-300 border-none ${
           isProcessing
             ? 'bg-zinc-900 dark:bg-zinc-950 border border-emerald-500/40 text-emerald-400 cursor-wait shadow-emerald-950/40'
             : 'bg-gradient-to-r from-emerald-700 to-teal-600 hover:from-emerald-600 hover:to-teal-500 text-white shadow-emerald-900/30 hover:scale-[1.02] active:scale-95 group cursor-pointer'
@@ -429,7 +404,7 @@ export function PriceCalculator({
         )}
       </button>
 
-      <p className="text-[11px] text-zinc-400 text-center mt-4 flex items-center justify-center gap-1">
+      <p className="text-[11px] text-zinc-400 text-center mt-2 flex items-center justify-center gap-1">
         <Info className="w-3 h-3" /> {t.noChargeNotice}
       </p>
     </div>
