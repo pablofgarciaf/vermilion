@@ -142,8 +142,8 @@ const HEADINGS: Record<string, { eyebrow: string; title: string; subtitle: strin
   de: { eyebrow: 'Wie wir reisen', title: 'Acht Arten, die Dinge zu tun', subtitle: 'Wir sind nicht für alle, und das ist gut so. Das sind die Prinzipien, die jede Reise prägen, die unsere Tür verlässt.' },
   it: { eyebrow: 'Come viaggiamo', title: 'Otto modi di fare le cose', subtitle: 'Non siamo per tutti, e va bene. Questi sono i principi che modellano ogni viaggio che esce dalla nostra porta.' },
   pt: { eyebrow: 'Como viajamos', title: 'Oito maneiras de fazer as coisas', subtitle: 'Não somos para todos, e tudo bem. Estes são os princípios que ordenam cada viagem que sai da nossa porta.' },
-  ja: { eyebrow: '私たちの旅の流儀', title: '8つの方針', subtitle: '万人向けではありません。それでよいのです。当社の扉から出る旅すべてに宿る、8つの原則をご紹介します。' },
-  zh: { eyebrow: '我们如何旅行', title: '八条准则', subtitle: '我们不为所有人服务，这也无妨。以下是每一段从我们门口出发的旅程所遵循的准则。' },
+  ja: { eyebrow: '私たちの旅の流儀', title: '私たちが旅を作る8つの方針', subtitle: '万人向けではありません。それでよいのです。当社の扉から出る旅すべてに宿る、8つの原則をご紹介します。' },
+  zh: { eyebrow: '我们如何旅行', title: '我们塑造每段旅程的八条准则', subtitle: '我们不为所有人服务，这也无妨。以下是每一段从我们门口出发的旅程所遵循的准则。' },
 };
 
 /** Frase complementaria para que la meta description alcance el rango 120-155 caracteres. */

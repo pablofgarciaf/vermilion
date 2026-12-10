@@ -18,6 +18,7 @@ import { Button } from '@/components/ui/Button';
 import { ExpeditionFacts } from '@/components/tours/ExpeditionFacts';
 import { DownloadPDFButton } from '@/components/tours/DownloadPDFButton';
 import { TourBespokeTrustCard } from '@/components/tours/TourBespokeTrustCard';
+import { TourBookingCTA } from '@/components/tours/TourBookingCTA';
 import { TourPriceSummary } from '@/components/tours/TourPriceSummary';
 import { PromoTourNotice } from '@/components/promotions/PromoTourNotice';
 import { isPromoEligible } from '@/lib/promotions';
@@ -341,53 +342,13 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
               <div className="mt-auto pt-8 lg:pt-10 pb-2 space-y-4">
                 <TourPriceSummary priceFrom={priceClub} galapagosFees={galapagosFees} />
                 <PromoTourNotice priceFrom={priceClub} eligible={isPromoEligible(tour)} />
-                {isDailyTour ? (
-                  <Link
-                    href={`/${locale}/booking?addTour=${tour.id}`}
-                    className="inline-flex items-center gap-2 rounded-xl border border-amber-400/70 bg-gradient-to-r from-[#DFBA62] via-[#F2D88E] to-[#C7A048] px-5 py-3 text-sm font-bold text-zinc-950 shadow-sm shadow-amber-500/20 transition-all hover:brightness-105 group"
-                  >
-                    {DAILY_TOUR_CTA[locale] || DAILY_TOUR_CTA.en}
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-                    {/* Botón Club Estilizado */}
-                    <Link
-                      href={`/${locale}/booking?addTour=${tour.id}&tier=club`}
-                      className="relative flex items-center justify-between rounded-xl border-2 border-emerald-600/70 bg-gradient-to-r from-emerald-800 via-emerald-700 to-emerald-900 p-4 shadow-sm transition-all hover:brightness-110 hover:shadow-emerald-900/40 group"
-                    >
-                      <div className="flex flex-col text-left gap-0.5">
-                        <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-100/90">
-                          <Hotel className="w-3.5 h-3.5 text-emerald-300" />
-                          <span>Vermilion Club (3★)</span>
-                        </div>
-                        <p className="text-base sm:text-lg font-extrabold text-white tracking-tight">
-                          ${priceClub.toLocaleString('en-US')} <span className="text-[10px] font-normal text-emerald-200">USD {tb('perPerson')}</span>
-                        </p>
-                      </div>
-                      <ArrowRight className="w-5 h-5 text-emerald-300 transition-transform group-hover:translate-x-1" />
-                    </Link>
-
-                    {/* Botón VIP Estilizado */}
-                    <Link
-                      href={`/${locale}/booking?addTour=${tour.id}&tier=vip`}
-                      className="relative flex items-center justify-between rounded-xl border border-amber-400/65 bg-gradient-to-r from-[#DFBA62] via-[#F2D88E] to-[#C7A048] p-4 shadow-sm transition-all hover:brightness-105 hover:shadow-amber-500/30 group"
-                    >
-                      <div className="flex flex-col text-left gap-0.5">
-                        <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-800/90">
-                          <Sparkles className="w-3.5 h-3.5 text-zinc-900 fill-zinc-900" />
-                          <span>Vermilion VIP (4★)</span>
-                        </div>
-                        <p className="text-base sm:text-lg font-extrabold text-zinc-950 tracking-tight">
-                          ${priceVip.toLocaleString('en-US')} <span className="text-[10px] font-bold text-zinc-800">USD {tb('perPerson')}</span>
-                        </p>
-                      </div>
-                      <ArrowRight className="w-5 h-5 text-zinc-950 transition-transform group-hover:translate-x-1" />
-                    </Link>
-
-                  </div>
-                )}
+                <TourBookingCTA
+                  tourId={tour.id}
+                  locale={locale}
+                  isDailyTour={isDailyTour}
+                  priceClub={priceClub}
+                  priceVip={priceVip}
+                />
                 <AskBeforeBooking
                   tourId={tour.id}
                   tourTitle={title}

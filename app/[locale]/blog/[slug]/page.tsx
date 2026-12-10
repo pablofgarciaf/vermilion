@@ -694,8 +694,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
                         {relatedTour && (
                           <div className="pt-1">
+                            {/* Canonical link — no ?addTour= params to avoid Screaming Frog "URL: Parámetros" */}
                             <Link
-                              href={`/${locale}/booking?addTour=${relatedTour.id}`}
+                              href={`/${locale}/booking`}
                               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-emerald-900 dark:text-emerald-200 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-all group/btn"
                             >
                               <span>{(BLOG_INLINE_CARD_I18N[locale] || BLOG_INLINE_CARD_I18N.en).cta}</span>

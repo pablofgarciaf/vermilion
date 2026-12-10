@@ -276,7 +276,7 @@ export function PlanTripModal() {
                             active ? 'ring-4 ring-emerald-600' : 'ring-1 ring-zinc-200 dark:ring-zinc-800 hover:ring-emerald-500'
                           }`}
                         >
-                          <Image src={d.image} alt="" fill sizes="(max-width: 640px) 45vw, 150px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                          <Image src={d.image} alt={t(`dest.${d.id}`)} fill sizes="(max-width: 640px) 45vw, 150px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                           <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
                           <span className="absolute bottom-2.5 left-2.5 right-2.5 text-white text-sm font-bold leading-tight">
                             {t(`dest.${d.id}`)}
