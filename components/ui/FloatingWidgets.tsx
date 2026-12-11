@@ -6,44 +6,32 @@ import { FloatingPlanButton } from '@/components/ui/FloatingPlanButton';
 import { ConciergeWidgetLazy } from '@/components/ui/ConciergeWidgetLazy';
 
 /**
- * Envuelve los 3 widgets flotantes y los muestra solo después del primer scroll
- * o de 4 segundos de inactividad, lo que ocurra primero.
+ * Envuelve los 3 widgets flotantes y los muestra SOLO cuando el usuario
+ * ha scrolleado más allá del hero (> 80% del viewport de altura).
  *
- * Esto elimina su peso del Time to Interactive inicial y reduce el TBT/CLS
- * en el hero — los widgets aparecen con una transición suave de opacidad.
+ * Si sube de vuelta al hero, los widgets se ocultan automáticamente.
+ * Esto evita la superposición sobre el hero y reduce TBT/CLS.
  */
 export function FloatingWidgets() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (visible) return;
+    const threshold = window.innerHeight * 0.8;
 
-    const show = () => {
-      setVisible(true);
-      cleanup();
+    const onScroll = () => {
+      setVisible(window.scrollY > threshold);
     };
 
-    // Mostrar en el primer gesto del usuario
-    const cleanup = () => {
-      window.removeEventListener('scroll', show);
-      window.removeEventListener('pointerdown', show);
-      window.removeEventListener('touchstart', show);
-      clearTimeout(timer);
-    };
+    // Comprobar posición inicial (por si la página carga con scroll previo)
+    onScroll();
 
-    window.addEventListener('scroll', show, { passive: true, once: true });
-    window.addEventListener('pointerdown', show, { passive: true, once: true });
-    window.addEventListener('touchstart', show, { passive: true, once: true });
-
-    // Fallback: 4 segundos si el usuario no interactúa
-    const timer = setTimeout(show, 4000);
-
-    return cleanup;
-  }, [visible]);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <div
-      className="transition-opacity duration-500"
+      className="transition-opacity duration-300"
       style={{ opacity: visible ? 1 : 0, pointerEvents: visible ? 'auto' : 'none' }}
       aria-hidden={!visible}
     >
