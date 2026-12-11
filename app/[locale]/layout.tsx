@@ -11,15 +11,13 @@ import Script from 'next/script';
 import { ConditionalNavbar } from '@/components/layout/ConditionalNavbar';
 import { ConditionalFooter } from '@/components/layout/ConditionalFooter';
 import { AffiliateTracker } from '@/components/affiliates/AffiliateTracker';
-import { ConciergeWidgetLazy } from '@/components/ui/ConciergeWidgetLazy';
+import { FloatingWidgets } from '@/components/ui/FloatingWidgets';
 import { ConsentManager } from '@/components/privacy/ConsentManager';
-import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import { WhatsAppClickTracker } from '@/components/analytics/WhatsAppClickTracker';
 import { DeviceVisitTracker } from '@/components/analytics/DeviceVisitTracker';
 
 import { allSocialUrls } from '@/data/socialLinks';
 import { PlanTripModal } from '@/components/lead/PlanTripModal';
-import { FloatingPlanButton } from '@/components/ui/FloatingPlanButton';
 import { MobileTabBar } from '@/components/layout/MobileTabBar';
 const inter = Inter({
   subsets: ['latin'],
@@ -366,10 +364,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 </main>
                 <ConditionalFooter />
                 <MobileTabBar />
-                <WhatsAppButton />
                 <PlanTripModal />
-                <FloatingPlanButton />
-                <ConciergeWidgetLazy />
+                <FloatingWidgets />
                 <WhatsAppClickTracker />
                 <DeviceVisitTracker />
                 <Suspense fallback={null}>
