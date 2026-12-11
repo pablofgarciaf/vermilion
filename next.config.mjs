@@ -193,6 +193,25 @@ const nextConfig = {
         ],
       },
       {
+        // LCP hero images stored at the root (not under /images/)
+        source: '/:file(.*\\.webp)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/:file(.*\\.avif)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
         source: '/(.*)',
         headers: [
           {
